@@ -350,10 +350,10 @@ function gateLegend() {
   ul.className = 'legend is-gate';
   // 소리 ↔ 화면(design.md 8절 범례) + 흔적 모양. 첫 덮개에는 레드가 없으므로 답 도착 견본은 잉크 채움으로 둔다(3.4-5)
   // 표지 견본(main.css .swatch.marker-eyes·.marker-check)은 캔버스 drawMarker와 같은 모양: 위쪽 가장자리의 작은 정사각 / 바깥을 감싸는 테두리
-  for (const [sw, text] of [['outline', '대기음 — 누른 자리의 정사각, 흐르는 큰 숫자'], ['fill', '답 도착 화음 — 정사각이 채워짐'],
-    ['outline marker-eyes', '높은 종 — 정사각 위쪽의 작은 정사각'], ['outline marker-check', '종지 화음 — 정사각을 감싸는 테두리'],
-    ['fill', '뗄 때의 짧은 음 — 정사각이 꺼지고 흔적이 남음'], ['dashed', '사람 쪽 테두리 흔적(청취 중단) — 점선'],
-    ['hatch', '기록 내 후속 응답 없음 — 빗금']]) {
+  for (const [sw, text] of [['outline', '대기음: 누른 자리의 정사각, 흐르는 큰 숫자'], ['fill', '답 도착 화음: 정사각이 채워짐'],
+    ['outline marker-eyes', '높은 종: 정사각 위쪽의 작은 정사각'], ['outline marker-check', '종지 화음: 정사각을 감싸는 테두리'],
+    ['fill', '뗄 때의 짧은 음: 정사각이 꺼지고 흔적이 남음'], ['dashed', '사람 쪽 테두리 흔적(청취 중단): 점선'],
+    ['hatch', '기록 내 후속 응답 없음: 빗금']]) {
     const li = document.createElement('li');
     const s = document.createElement('span'); s.className = 'swatch ' + sw;
     const t = document.createElement('span'); t.textContent = text;
