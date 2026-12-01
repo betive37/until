@@ -11,7 +11,7 @@ import { drawLabel, drawLine, logPos } from '../shared/design-kit.js';
 export const DAY = 86400;
 export const TICKS = [[5, '5초'], [30, '30초'], [60, '1분'], [300, '5분'], [1800, '30분'], [3600, '1시간'], [6 * 3600, '6시간'], [DAY, '24시간']];
 export const TICKS_NARROW = TICKS.filter(([s]) => [5, 60, 300, 3600, DAY].includes(s)); // 좁은 띠(설정 비교 카드): 6시간·24시간이 맞닿지 않게
-const NAME = { dori: 'Dori', human: '사람' };
+const NAME = { dori: 'AI', human: '사람' };
 
 /** 기록 → 띠 위의 잉크 조각(x·w는 띠 안 px). 막대 { x, w, a }: 폭 w 전체에 불투명도 a.
  *  분 단위 기록은 가능 구간이 markW보다 넓으면 삼각 조각 { x, w, peak, h, fade }: X(lo)·X(hi)에서 0, X(wait)에서 정점 h.

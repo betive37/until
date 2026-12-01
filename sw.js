@@ -1,6 +1,6 @@
 // 오프라인 캐시(Service Worker): 네트워크 우선, 끊기면 캐시. tools/build-exhibit.mjs가 SHELL을 이 사이트 파일로 채웠다.
 'use strict';
-const CACHE = 'uylg-exhibit-6216edb501d9';
+const CACHE = 'uylg-exhibit-e09be314ca7e';
 const TIMEOUT_MS = 2500;
 const SHELL = ['./','assets/fonts/Archivo-OFL.txt','assets/fonts/Archivo-Variable.subset.woff2','assets/fonts/Pretendard-Bold.subset.woff2','assets/fonts/Pretendard-LICENSE.txt','assets/fonts/Pretendard-Medium.subset.woff2','assets/fonts/Pretendard-SemiBold.subset.woff2','assets/icons/LICENSE-phosphor.txt','assets/icons/hand-pointing.svg','assets/icons/hand-tap.svg','data/local-data.js','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','index.html','manifest.json','shared/design-kit.js','src/app.js','src/artkit.js','src/band.js','src/cases.js','src/config.js','src/copy.js','src/fake.js','src/sound-spec.js','src/sound.js','src/store.js','styles/addendum.css','styles/base.css','styles/design.css','styles/fonts.css','styles/main.css','styles/theme.css','styles/ui.css'];
 const OPTIONAL = [];

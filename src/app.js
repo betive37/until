@@ -26,7 +26,7 @@ const EYES_SIGN_SEC = 0.35; // 👀 시각을 모를 때: 보냄 직후 '접수 
 const LOOKAHEAD = 0.06;     // 끝 소리·👀를 이만큼 앞서 오디오 시계에 걸어 둔다(초)
 const MARKER_MS = 250;      // 동작 줄이기에서도 표지는 한 번, 이만큼 보인다(design.md 4절 표지 250ms를 단계 변화로)
 const NONE = '기록 내 후속 응답 없음', ARRIVED = '답 도착', STOPPED = '청취 중단';
-const NAME = { a: 'Dori', b: '사람' }, KEY = { a: 'dori', b: 'human' };
+const NAME = { a: 'AI', b: '사람' }, KEY = { a: 'dori', b: 'human' };
 
 // 시험용 주소 값(초): ?idleReset=6&idleWarn=3&summaryAfter=0.5 — 값 자체는 theme.css --idle-reset·--idle-warn·--t-summary.
 // 전시판은 이것도 진단(?diag=1)도 읽지 않는다
@@ -424,7 +424,6 @@ function drawBandArea(g, heard) {
   // 띠 x 132–(w−24), 첫 줄 = 괘선 아래 24(가로 y 654)
   drawBand(g, T, {
     x0: N.margin + 2 * N.s12 + N.s3, x1: w - N.margin, top: top + N['rule-2-w'] + N.s6, labelX: N.margin, rows,
-    legend: '답이 오기까지 걸린 시간 · 흐린 가장자리 = 분 단위 기록',
   });
 }
 // 흔적 세 단계(design.md 4절): 정사각(최신 48 잉크 · 지난 32 n800 · 이전 32 n600)을 모두 그린 뒤 최신 흔적의 라벨(쪽마다 하나)을 얹는다.
