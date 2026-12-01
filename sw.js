@@ -32,7 +32,9 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     try {
-      const res = await withTimeout(fetch(req), TIMEOUT_MS);
+      // no-cache: always revalidate with the server, so a new deploy is seen at once instead of after the
+      // static host's 10-minute browser cache (GitHub Pages max-age=600) runs out.
+      const res = await withTimeout(fetch(req, { cache: 'no-cache' }), TIMEOUT_MS);
       if (res.ok) c.put(req, res.clone());
       return res;
     } catch (err) {
