@@ -1,0 +1,54 @@
+/* base.css — 리셋·글자 단계·괘선·노출 그리드(design.md 5·6절). 세 레포 같은 파일. 값은 theme.css 토큰에서만 온다. */
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+[hidden] { display: none !important; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+h1, h2, h3, p { margin: 0; }
+img, svg, canvas { display: block; }
+button { font: inherit; color: inherit; }
+input, textarea, select { font: inherit; -webkit-user-select: text; user-select: text; }
+a { color: var(--ink); text-decoration-thickness: var(--rule-w); text-underline-offset: 3px; }
+a:active { color: var(--ink-2); }
+:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: 2px; } /* 전시 기기에는 키보드가 없다. 진행자·미리보기용 */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 숫자 단계: Archivo 탭룰러. 한글 단위는 .unit(0.4em) ---------- */
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.num-display, .num-hero, .num-readout { font-family: var(--font-num); font-weight: var(--fw-bold); line-height: var(--lh-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num-display { font-size: var(--fs-num-display); letter-spacing: -0.02em; }
+.num-hero    { font-size: var(--fs-num-hero); letter-spacing: -0.02em; }
+.num-readout { font-size: var(--fs-num-readout); letter-spacing: -0.01em; }
+.num-label, .time { font-family: var(--font-num); font-size: var(--fs-num-label); font-weight: var(--fw-label); line-height: var(--lh-label); font-variant-numeric: tabular-nums; color: var(--ink); }
+.unit { font-family: var(--font-sans); font-size: 0.4em; font-weight: var(--fw-bold); letter-spacing: 0; margin-left: 0.08em; margin-right: 0.18em; }
+.num-label .unit, .time .unit { font-size: 1em; margin: 0; font-weight: var(--fw-label); }
+.time-quiet { color: var(--ink-3); }
+.time-tag { background: var(--ground); padding: 0 var(--s2); } /* 선·막대 위에 얹을 때 글 뒤를 가린다 */
+.red-text { color: var(--red); } /* 24px/700 이상, 그 화면의 레드가 이 글자뿐일 때만(축 1 B: 「짧게」 남은 소리 56px) */
+
+/* ---------- 한글 단계: Pretendard ---------- */
+.hint-text { font: var(--fw-bold) var(--fs-hint)/var(--lh-hint) var(--font-sans); letter-spacing: -0.01em; }
+.body { font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font-sans); }
+.label { font: var(--fw-label) var(--fs-label)/var(--lh-label) var(--font-sans); color: var(--ink); }
+.label-quiet, .label.is-quiet { color: var(--ink-3); }
+
+/* ---------- 괘선·노출 그리드 ---------- */
+.rule   { border: 0; border-top: var(--rule-w) solid var(--rule); margin: 0; }      /* 1px 괘선 */
+.rule-2 { border: 0; border-top: var(--rule-2-w) solid var(--rule-2); margin: 0; }  /* 2px 괘선: 영역 구분 */
+.rule-ink { border: 0; border-top: var(--rule-2-w) solid var(--ink); margin: 0; }   /* 2px 잉크: 칸·표 머리 아래 */
+.grid { display: grid; gap: 1px; background: var(--rule); }                        /* 셀 사이 1px 선이 드러난다 */
+.grid > * { background: var(--ground); min-width: 0; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.cell { padding: var(--s4) var(--s6); }
+.cell-head { font: var(--fw-bold) var(--fs-label)/var(--lh-label) var(--font-sans); padding: var(--s3) var(--s6); border-bottom: var(--rule-2-w) solid var(--ink); }

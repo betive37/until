@@ -1,0 +1,27 @@
+/* 「놓기 전까지」 작품 화면 배치만. 색·글자·간격·시간 값은 styles/design.css(theme.css 토큰·공통 클래스, v2 '대화 장부')에서 온다.
+   좌표(쪽 라벨·누를 자리 정사각·안내·요약)는 캔버스와 같은 배치 계산(src/app.js layout(), design.md 14.1)이 left/top으로 놓는다. */
+html, body { height: 100%; }
+body.work { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; background: var(--bg); }
+body.work .stage { flex: 1 1 auto; min-height: 0; }
+.preview-bar { padding-top: var(--s3); padding-bottom: var(--s3); } /* 버튼 48 + 위아래 12 = 72. 좁으면 두 줄로 접힌다(addendum 1.6) */
+.stage > canvas { position: absolute; inset: 0; }
+
+/* 캔버스 위 DOM: 누름은 모두 캔버스가 받는다(덮개·숨은 입구만 예외) */
+.stage .side-label, .stage .touch-wait, .stage .hint, .stage .idle-notice, .stage .empty-side, .stage .notice, .stage .legend { pointer-events: none; z-index: 2; }
+.stage .side-label { position: absolute; }
+/* 요약(14.1)은 캔버스가 흔적 아래 층에 그린다(src/app.js drawSummary). DOM .summary.sr-only는 화면 읽기용 글만 */
+.legend.is-gate { grid-template-columns: var(--swatch-w) 288px var(--swatch-w) 288px; column-gap: var(--s3); row-gap: var(--s3); } /* 줄 사이 12: 높은 종 견본의 위쪽 작은 정사각(6)이 윗줄 견본과 붙지 않게 */
+.gate .badge-source { position: absolute; right: var(--margin); }
+/* 첫 덮개 범례의 표지 견본(design.md 4절, 캔버스 drawMarker와 같은 모양):
+   👀 높은 종 = 정사각 위쪽 가장자리 가운데의 6px 잉크 정사각 / ✅ 종지 화음 = 정사각을 바깥에서 한 번 감싸는 2px 잉크 테두리 */
+.legend .swatch.marker-eyes::before { content: ""; position: absolute; left: 50%; top: calc(-1 * (var(--marker-dot) + var(--stroke))); width: var(--marker-dot); height: var(--marker-dot);
+  margin-left: calc(var(--marker-dot) / -2); background: var(--ink); }
+.legend .swatch.marker-check::before { /* .check는 공통 체크박스 클래스라 이름을 따로 */ content: ""; position: absolute; inset: var(--stroke); border: var(--stroke) solid var(--ink); }
+
+/* 세로·좁은 화면: 범례 두 열 각 282px(design-addendum 2.2) */
+@media (orientation: portrait) {
+  .legend.is-gate { grid-template-columns: var(--swatch-w) 282px var(--swatch-w) 282px; }
+}
+@media (max-width: 719px) {
+  .legend.is-gate { grid-template-columns: var(--swatch-w) 1fr; }
+}

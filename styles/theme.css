@@ -1,0 +1,171 @@
+/* theme.css — 세 작품 공통 디자인 토큰 v2 '대화 장부'. 세 레포(until-you-let-go · keep-it-short · as-far-as-heard)에 바이트까지 같은 파일.
+   값의 근거·대비·쓰임은 docs/design.md(= design-v2.md) 3~10절, 보조 화면 값은 docs/design-addendum.md 9절.
+   [제안] 값은 여기만 고치면 세 작품에 같이 적용된다: 고친 뒤 `node tools/check-design-sync.mjs --copy`(세 레포로) → `node tools/check-design.mjs`(대비·크기).
+   캔버스는 shared/design-kit.js readTheme()로 이 값을 읽는다. 작품 CSS·JS에는 색 값을 직접 쓰지 않는다. */
+
+/* ===== 1. 색 (design.md 3.1) — 색은 셋: 그라운드 · 잉크 · 레드. 두 쪽은 자리와 라벨로, 상태는 모양으로 ===== */
+:root {
+  /* 무채 램프(로문답 --color-neutral-* 값 그대로). 400·500은 정보를 싣지 않는다 */
+  --n100: #f8f4f4;  /* 표 머리 바탕(1.02) */
+  --n200: #eae7e7;  /* 통로·접힌 칸 같은 넓은 면(1.10) */
+  --n300: #d7d3d3;  /* 1px 괘선, 노출 그리드 바탕(1.33). 레드를 이 면 위에 두지 않는다(2.83) */
+  --n400: #bab6b6;  /* 장식 전용(1.80) */
+  --n500: #9b9797;  /* 장식 전용(2.59) */
+  --n600: #7d7979;  /* 정보 그래픽 하한(3.85): 빗금, 눈금, 이전 관객 */
+  --n700: #605d5d;  /* 글자 하한(5.83) */
+  --n800: #444141;  /* 보조 글, 이번 관객의 지난 흔적(9.04) */
+  --n900: #2d2b2b;  /* 눌린 잉크 버튼 면 */
+
+  /* 역할(v1 이름 유지 — 캔버스의 getPropertyValue 읽기가 그대로 동작한다) */
+  --ground: #f3f2f2;            /* 모든 화면의 바탕 */
+  --stage: var(--ground);       /* 작품 캔버스 바탕 */
+  --bg: var(--ground);          /* 조작 줄·페이지. 그라운드와 같고 2px 괘선으로만 나눈다 */
+  --surface: #eae9e9;           /* 눌린 테두리 버튼 면, 글 뒤 가림판, 안내 상자 면 */
+  --surface-press: var(--n300); /* 눌린 서피스 */
+  --ink: #201e1d;               /* 글자, 채운 막대·흔적, 2px 테두리, '지금' 층, 잉크 버튼 면 (14.86) */
+  --ink-2: var(--n800);         /* 보조 글 */
+  --ink-3: var(--n700);         /* 글자 하한 */
+  --mark-quiet: var(--n600);    /* 정보 그래픽 하한 */
+  --rule: var(--n300);          /* 1px 괘선 · 노출 그리드 바탕 */
+  --rule-2: #9f9d9d;            /* 2px 괘선: 영역 구분(잉크 40%를 그라운드 위 불투명 값으로) */
+  --red: #ec3013;               /* 마침표. 한 화면에 한 곳(3.76) — 2px 선·96px 채움·24px/700 이상 글자에만 */
+
+  /* 두 쪽: 둘 다 잉크(v1 호환 이름) */
+  --side-dori: var(--ink);        --side-human: var(--ink);
+  --side-dori-dim: var(--n800);   --side-human-dim: var(--n800);    /* 이번 관객의 지난 흔적 */
+  --side-dori-wash: var(--n200);  --side-human-wash: var(--n200);   /* 통로 같은 넓은 면 */
+  --side-dori-tint: var(--ground); --side-human-tint: var(--ground); /* 칸 바탕: 없음(그리드 선으로만 나눈다) */
+  --accent: var(--ink);           /* v1 보라 '지금' 층은 잉크로 흡수. 결정적 한 곳만 --red */
+
+  --scrim: rgb(243 242 242 / 0.92); /* 모달 뒤 가림 = 그라운드의 투명도 조합(새 색 아님). 스크림 위에 글을 놓지 않는다 */
+}
+
+/* ===== 2. 글자 (design.md 5절) ===== */
+:root {
+  --font: "Archivo", "Pretendard", sans-serif;       /* 기본 스택: 라틴·숫자 Archivo, 한글 Pretendard */
+  --font-num: "Archivo", "Pretendard", sans-serif;   /* 숫자. 캔버스는 tnum이 없어 design-kit drawNumber()가 한 글자씩 0.6em 칸에 그린다 */
+  --font-sans: "Pretendard", "Archivo", sans-serif;  /* 한글 문장(안내·버튼·라벨) */
+
+  --fs-num-display: 120px;  /* 화면을 지배하는 숫자(축 2 A안: 「놓기」 기다린 시간, 가로 화면) */
+  --fs-num-hero: 56px;      /* 큰 숫자 기본: 남은 소리, 세로 화면의 큰 숫자 */
+  --fs-num-readout: 36px;   /* 상태 숫자: 요약 41%, 무입력 알림의 초 */
+  --fs-num-label: 14px;     /* 눈금·시간 라벨·접힌 길이. 최소 */
+  --fs-hint: 24px;          /* 1m 밖에서 읽힐 한글 한 줄 */
+  --fs-body: 17px;          /* 문장, 버튼(700) */
+  --fs-label: 14px;         /* 쪽 라벨(700)·범례·축 이름(600). 최소 */
+
+  --fw-body: 500;           /* 가장 가는 굵기. 500 아래 없음 */
+  --fw-label: 600;
+  --fw-bold: 700;           /* 가장 굵은 굵기. 800 없음 */
+
+  --lh-num: 1;
+  --lh-hint: 1.3;
+  --lh-label: 1.4;
+  --lh-body: 1.6;
+}
+
+/* ===== 3. 간격·크기 (design.md 6·10절) — 8px 모듈, 4는 반칸 ===== */
+:root {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px;
+  --margin: 24px;           /* 화면 가장자리 여백 */
+  --screen-w: 1180px;       /* 아이패드 가로 CSS px */
+  --screen-h: 820px;
+  --control-h: 48px;        /* 버튼 높이 */
+  --tap-min: 44px;          /* 누름 영역 하한 */
+  --touch-box: 96px;        /* 손가락 자리 정사각. 자라지 않는다 */
+  --trace: 48px;            /* 최신 흔적 정사각 */
+  --trace-small: 32px;      /* 지난·이전 관객 흔적 */
+  --trace-max: 24;          /* 흔적 상한(개) [제안] */
+  --band-row: 40px;         /* 「놓기」 분포 띠 한 줄 */
+  --band-h: 192px;          /* 「놓기」 분포 띠 영역 */
+  --lane-h: 120px;          /* 「짧게」 통로 */
+  --lane-bar-h: 72px;       /* 「짧게」 통로 막대 */
+  --fold-bar-h: 40px;       /* 「짧게」 접힌 칸 막대 */
+  --bar-h: 16px;            /* 「읽은」 막대 */
+  --controls-h: 84px;       /* 조작 줄: 2px 괘선 + 위 18 · 버튼 48 · 아래 16 (design.md 14.3) */
+  --hatch-gap: 8px;         /* 빗금 간격(45°, 1px) */
+  --rule-w: 1px;            /* 1px 괘선 */
+  --rule-2-w: 2px;          /* 2px 괘선 */
+  --stroke: 2px;            /* 표지 테두리·레드 선·점선 */
+  --stroke-live: 2px;       /* '지금' 층(지금 선·재생 위치·손가락 정사각) */
+  --marker-dot: 6px;        /* 👀 표지: 손가락 정사각 위쪽 가장자리의 작은 정사각 */
+  --marker-ring-gap: 8px;   /* ✅ 표지: 손가락 정사각 바깥 테두리까지 */
+  --playhead-tri: 6px;      /* 재생 위치 양 끝 삼각형 */
+  --icon-hand: 32px;        /* 안내 한 줄의 손 모양 */
+  --progress-h: 6px;        /* 상태 숫자의 진행 막대 */
+  --fingers-max: 4;         /* 동시 손가락 */
+
+  /* 보조 화면(design-addendum.md 9절) */
+  --preview-bar-h: 72px;    /* 미리보기 줄 */
+  --meta-h: 32px;           /* 데이터 사실 줄 */
+  --page-w: 1132px;         /* 진행자 화면 폭(1180 - 24×2) */
+  --sheet-w: 592px;         /* 모달 폭 */
+  --field-w-num: 120px;
+  --field-w-text: 360px;
+  --range-w: 360px;
+  --row-h: 40px;            /* 표 행 */
+  --swatch-w: 32px;         /* 범례 견본 32×20 */
+  --swatch-h: 20px;
+  --corner-admin: 72px;     /* 숨은 진행자 입구(투명) */
+}
+
+/* ===== 4. 모양 문법의 선 패턴 (design.md 4절) — 캔버스 setLineDash 값, 끝은 butt ===== */
+:root {
+  --dash-none: 2 6;         /* 점선 테두리 = 없다 */
+  --dash-prev: 8 4;         /* 이전 관객이 들은 데까지 */
+  --dash-cut-idle: 12 6;    /* 쉬는 잘림 선(축 1 B안, 「짧게」 접힌 소리가 울리는 동안) */
+  --dash-side-human: 8 4;   /* 축 3 B안: 사람 쪽 '테두리' 상태의 획 */
+  --band-alpha: 0.6;        /* 분포 띠 기록 한 건의 불투명도 = 한 x 열 합성 상한 */
+  --fade-alpha-min: 0.12;   /* 흐린 가장자리 하한(폭 n배 → 0.6/n) */
+}
+
+/* ===== 5. 주인이 고른 A/B (2026-11-29, 「BAB」 — design.md 16절). 세 작품 모두 같은 값 ===== */
+:root {
+  --choice-period: follow;  /* 축 1 B: 레드는 '지금 결정적인 것'을 따라 옮겨 간다(한 화면 한 곳은 그대로). fixed = A */
+  --choice-num: display;    /* 축 2 A: 큰 숫자 120px(세로 화면은 56). hero = B */
+  --choice-split: stroke;   /* 축 3 B: 사람 쪽 '테두리' 획을 점선 8 4로(자리+라벨에 더해). place = A */
+  --side-order: dori-first; /* Dori는 왼쪽·위, 사람은 오른쪽·아래 */
+}
+
+/* ===== 6. 모션 (design.md 7절) ===== */
+:root {
+  --t-press: 100ms;          /* 누름 반응. 터치 시작 프레임에 시작해 이 안에 완성 */
+  --t-off: 50ms;             /* 뗌: 정사각이 꺼짐 */
+  --t-trace: 250ms;          /* 뗌: 흔적이 나타남, ease-out */
+  --t-release: 300ms;        /* 뗌 사건 전체 */
+  --t-marker: 250ms;         /* 표지(👀·✅) 그림, 소리와 같은 프레임 */
+  --t-period: 1000ms;        /* 「놓기」 레드 채움 최소 유지(축 1 B: 손을 뗄 때까지 유지) */
+  --t-unfold-space: 600ms;   /* 접힌 공백 펼치기 ① 공간 열기 */
+  --t-unfold-text: 400ms;    /* ② 눈금·글자 */
+  --t-unfold: 1000ms;
+  --t-breath: 3000ms;        /* 대기 맥동 주기 */
+  --breath-min: 0.5;
+  --breath-max: 0.8;
+  --flash-min-gap: 334ms;    /* 같은 자리 1초 3번 이하 */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* 흔적과 버튼에만 */
+  --ease-data: linear;       /* 데이터가 정하는 움직임 */
+  --idle-reset: 90s;         /* 무입력 초기화 */
+  --idle-warn: 20s;          /* 초기화 전 알림 */
+  --t-admin-hold: 3000ms;    /* 진행자 입구 누르기 */
+  --t-summary: 3000ms;       /* 「놓기」 모든 손가락을 뗀 뒤 요약까지 */
+  --t-reach-hold: 5000ms;    /* 「읽은」 되감기가 처음에 닿은 뒤 기준선 유지 */
+  --t-label-flash: 1000ms;   /* 빈 쪽 '기록 없음' 진해짐 */
+}
+
+/* ===== 7. 소리-화면 (design.md 8절) ===== */
+:root {
+  --sync-audio-lead-max: 40ms;   /* 소리가 화면보다 먼저: 한계(목표 0) */
+  --sync-audio-lag-target: 40ms; /* 소리가 화면보다 늦게: 목표 */
+  --sync-audio-lag-max: 60ms;    /* 한계 */
+  --marker-pair-window: 70ms;    /* 표지음-표지 그림 시작 차이 */
+  --tap-to-audio-max: 70ms;
+  --tap-to-visual-max: 85ms;
+  --first-sound-max: 1000ms;     /* 아무 데나 누르면 이 안에 소리 */
+  --latency-compensate-over: 70ms; /* 출력 지연이 이보다 크면 화면 사건을 그 차이만큼 늦춘다 */
+  --pan-side: 0.5;               /* Dori -0.5, 사람 +0.5 */
+}
+
+/* ===== 8. 동작 줄이기: 맥동 멈춤(0.8 고정), 뗌·펼침은 단계 변화. 레드 채움은 상태 변화라 그대로. 캔버스는 design-kit reducedMotion() ===== */
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-off: 0ms; --t-trace: 0ms; --t-release: 0ms; --t-marker: 0ms; --t-unfold: 0ms; --t-unfold-space: 0ms; --t-unfold-text: 0ms; --breath-min: 0.8; }
+}

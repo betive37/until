@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" class="is-kiosk" data-mode="exhibit" data-local-data="data/local-data.js" data-sw="sw.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="놓기 전까지">
+<meta name="theme-color" content="#f3f2f2">
+<meta name="format-detection" content="telephone=no">
+<title>놓기 전까지</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles/design.css">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="work">
+<main class="stage" id="stage">
+  <span class="side-label is-dori" data-side="a">작가<span class="arrow">→</span>Dori</span>
+  <span class="side-label is-human" data-side="b">작가<span class="arrow">→</span>사람</span>
+  <i class="touch-wait" data-side="a" hidden></i>
+  <i class="touch-wait" data-side="b" hidden></i>
+  <p class="hint on-stage is-placed" id="hint" hidden><i class="icon-hand tap"></i><span>누르고 있어 보세요</span></p>
+  <p class="idle-notice is-placed" id="idle" hidden><span>계속 보려면 화면을 누르세요</span><span class="num" id="idleSec">20</span></p>
+  <p class="empty-side" data-side="a" hidden>기록 없음</p>
+  <p class="empty-side" data-side="b" hidden>기록 없음</p>
+  <p class="summary sr-only" data-side="a" hidden></p>
+  <p class="summary sr-only" data-side="b" hidden></p>
+  <div class="notice is-none is-centered" id="nodata" hidden>
+    <span class="notice__title">기록이 없습니다</span>
+    <span class="notice__sub" id="nodataSub">전시장 서버에 data/local-data.js가 없습니다</span>
+  </div>
+</main>
+<script src="src/config.js"></script>
+<script src="src/artkit.js"></script>
+<script src="src/sound-spec.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/fake.js"></script>
+<script src="src/cases.js"></script>
+<script src="src/copy.js"></script>
+<script src="src/store.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
