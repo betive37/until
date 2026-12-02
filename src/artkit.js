@@ -38,8 +38,13 @@
       const comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.25;
       master = ctx.createGain(); master.gain.value = 0.8;
+      // 전시장 출력(주인 지시 2026-12-02 "아이패드 최대 음량에서도 작다"): 압축 뒤 최고점이 −19dBFS라 +12dB(×4) 올리고,
+      // 겹친 소리가 0dBFS를 넘지 않게 −1dB 리미터를 둔다.
+      const makeup = ctx.createGain(); makeup.gain.value = 4;
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -1; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.001; limiter.release.value = 0.1;
       analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
-      master.connect(comp).connect(analyser).connect(ctx.destination);
+      master.connect(comp).connect(makeup).connect(limiter).connect(analyser).connect(ctx.destination);
       reverb = ctx.createConvolver(); reverb.buffer = impulse(ctx, 3.2, 2.6);
       reverbSend = ctx.createGain(); reverbSend.gain.value = 0.35;
       reverbSend.connect(reverb).connect(master);
